@@ -23,6 +23,7 @@ class PaymentScreen extends StatefulWidget {
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
+  // Inicializamos en blanco para que los placeholders funcionen correctamente
   String cardNumber = '';
   String expiryDate = '';
   String cardHolderName = '';
@@ -54,14 +55,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
       await Future.delayed(const Duration(seconds: 2));
 
       if (!mounted) return;
-      Navigator.of(context).pop(); // Close loading dialog
+      Navigator.of(context).pop(); // Cierra el diálogo de carga
 
-      // Payment Successful - push to SuccessScreen
+      // Pago exitoso - navegar a SuccessScreen
       final cart = Provider.of<CartProvider>(context, listen: false);
       final totalAmount = cart.totalAmount;
 
       if (!mounted) return;
-      // Navigate to SuccessScreen
+
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
           builder: (ctx) => SuccessScreen(totalAmount: totalAmount),
@@ -94,6 +95,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
             obscureCardNumber: true,
             obscureCardCvv: true,
             isHolderNameVisible: true,
+            labelCardHolder: 'NOMBRE DEL TITULAR',
+            labelExpiredDate: 'EXPIRA',
             onCreditCardWidgetChange: (CreditCardBrand creditCardBrand) {},
           ),
           Expanded(
@@ -112,6 +115,23 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     cardHolderName: cardHolderName,
                     expiryDate: expiryDate,
                     onCreditCardModelChange: onCreditCardModelChange,
+                    inputConfiguration: const InputConfiguration(
+                      cardNumberDecoration: InputDecoration(
+                        labelText: 'Número de tarjeta',
+                        hintText: 'XXXX XXXX XXXX XXXX',
+                      ),
+                      expiryDateDecoration: InputDecoration(
+                        labelText: 'Fecha de expiración',
+                        hintText: 'MM/AA',
+                      ),
+                      cvvCodeDecoration: InputDecoration(
+                        labelText: 'CVV',
+                        hintText: 'XXX',
+                      ),
+                      cardHolderDecoration: InputDecoration(
+                        labelText: 'Nombre del titular',
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 20),
                   Padding(
